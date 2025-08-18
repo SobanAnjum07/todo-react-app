@@ -28,7 +28,7 @@ function App() {
   function handleCompletedTodo(index) {
     let newTodoList = [...todos];
     let completedTodo = todos[index];
-    completedTodo["complete"] = true;
+    completedTodo["complete"] = !completedTodo.complete; // Toggle the complete state
     newTodoList[index] = completedTodo;
     setTodos(newTodoList);
     handleSaveData(newTodoList);

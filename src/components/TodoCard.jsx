@@ -15,7 +15,7 @@ export function TodoCard(props) {
   const isEditing = editingIndex === todoIndex;
 
   return (
-    <div className="card todo-item">
+    <div className={`card todo-item ${todo.complete ? 'completed' : ''}`}>
       {isEditing ? (
         <div className="edit-mode">
           <input
@@ -41,15 +41,15 @@ export function TodoCard(props) {
         </div>
       ) : (
         <>
-          <p>{todo.input}</p>
+          <p className={todo.complete ? 'completed-text' : ''}>{todo.input}</p>
           <div className="todo-buttons">
             <button
-              disabled={todo.complete}
               onClick={() => {
                 handleCompletedTodo(todoIndex);
               }}
+              className={todo.complete ? 'incomplete-btn' : 'complete-btn'}
             >
-              <h6>Done</h6>
+              <h6>{todo.complete ? "Mark as Incomplete" : "Mark as Complete"}</h6>
             </button>
             <button
               onClick={() => {
