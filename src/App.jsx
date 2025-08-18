@@ -16,6 +16,8 @@ function App() {
     { input: "Hello! Add your first todo!", complete: true },
   ]);
   const [selectedTab, setSelectedTab] = useState("Open");
+  const [editingIndex, setEditingIndex] = useState(null);
+  const [editText, setEditText] = useState("");
 
   function handleAddTodo(newTodo) {
     const newTodoList = [...todos, { input: newTodo, complete: false }];
@@ -44,6 +46,40 @@ function App() {
     localStorage.setItem("todo-app", JSON.stringify({ todos: currTodos }));
   }
 
+  function handleClearAll() {
+    localStorage.removeItem("todo-app");
+    setTodos([]);
+  }
+
+  function handleClearCompleted() {
+    let newTodoList = todos.filter((val) => {
+      return val.complete === false;
+    });
+    setTodos(newTodoList);
+    handleSaveData(newTodoList);
+  }
+
+  function handleEditTodo(index) {
+    setEditingIndex(index);
+    setEditText(todos[index].input);
+  }
+
+  function handleSaveEdit() {
+    if (editText.trim() === "") return;
+    
+    let newTodoList = [...todos];
+    newTodoList[editingIndex]["input"] = editText.trim();
+    setTodos(newTodoList);
+    handleSaveData(newTodoList);
+    setEditingIndex(null);
+    setEditText("");
+  }
+
+  function handleCancelEdit() {
+    setEditingIndex(null);
+    setEditText("");
+  }
+
   useEffect(() => {
     if (!localStorage || !localStorage.getItem("todo-app")) {
       return;
@@ -64,10 +100,20 @@ function App() {
       <TodoList
         handleCompletedTodo={handleCompletedTodo}
         handleDeleteTodo={handleDeleteTodo}
+        handleEditTodo={handleEditTodo}
+        handleSaveEdit={handleSaveEdit}
+        handleCancelEdit={handleCancelEdit}
+        editingIndex={editingIndex}
+        editText={editText}
+        setEditText={setEditText}
         todos={todos}
         selectedTab={selectedTab}
       />
       <TodoInput handleAddTodo={handleAddTodo} todos={todos} />
+      <div className="flex justify-center gap-4">
+        <button onClick={handleClearAll}>Clear All</button>
+        <button onClick={handleClearCompleted}>Clear Completed</button>
+      </div>
     </>
   );
 }

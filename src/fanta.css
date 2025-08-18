@@ -672,3 +672,61 @@ details[open] summary {
         max-width: 600px;
     }
 }
+
+/* Edit functionality styles */
+.edit-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.edit-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-secondary);
+    border-radius: 0.25rem;
+    background-color: var(--background-primary);
+    color: var(--color-primary);
+    font-size: 1rem;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 2px var(--color-link-transparent);
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.save-btn {
+    background-color: var(--color-link);
+    color: var(--background-primary);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.save-btn:hover {
+    opacity: 0.8;
+}
+
+.cancel-btn {
+    background-color: var(--background-muted);
+    color: var(--color-primary);
+    border: 1px solid var(--border-secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.cancel-btn:hover {
+    background-color: var(--border-primary);
+}
